@@ -28,6 +28,8 @@ navigation:
    url: /moto/index.html
  - title: Loudspeakers
    url: /loudspeakers/index.html
+ - title: TinyApps
+   url: /tinyapps/index.html
  - title: Archive
    url: /archive/index.html
  - title: Tags

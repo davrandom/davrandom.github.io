@@ -6,32 +6,16 @@ This directory contains automated workflows for maintaining and testing the site
 
 ### 1. Update Dependencies (`update-dependencies.yml`)
 
-**Purpose**: Automatically updates Ruby dependencies and creates pull requests.
+**Purpose**: Keeps `Gemfile.lock` up to date without pull requests.
 
 **Triggers**:
-- **Schedule**: Runs weekly on Mondays at 9:00 AM UTC
-- **Manual**: Can be triggered from Actions tab with options for "all" or "security-only" updates
+- **Schedule**: Mondays at 9:00 AM UTC
+- **Manual**: [Actions tab](../../actions/workflows/update-dependencies.yml) → "Run workflow"
 
 **What it does**:
-1. Creates a new branch `dependencies/update-YYYY-MM-DD`
-2. Updates dependencies in `Gemfile.lock`
-3. Runs Jekyll build to test compatibility
-4. Runs security audit on updated dependencies
-5. Creates a pull request with changes and test results
-
-**Benefits**:
-- Keeps dependencies up-to-date automatically
-- Fixes security vulnerabilities proactively
-- Tests changes before creating PR
-- Provides detailed change summary
-
-**How to use manually**:
-1. Go to [Actions tab](../../actions/workflows/update-dependencies.yml)
-2. Click "Run workflow"
-3. Select update type (all or security-only)
-4. Click "Run workflow" button
-5. Wait for PR to be created
-6. Review and merge the PR
+1. Updates all gems in `Gemfile.lock`
+2. Builds the site with them
+3. If the build passes, pushes the update to `master`. If not, the run fails and `master` stays as it was
 
 ---
 
@@ -134,7 +118,7 @@ To change schedules, edit the `cron` expressions in the workflow files.
 
 **Solution**: Check if `Gemfile` or `Gemfile.lock` has syntax errors or incompatible version constraints.
 
-### PR creation fails
+### The weekly update can't push
 
 **Solution**: Ensure the `GITHUB_TOKEN` has necessary permissions. Check repository settings → Actions → General → Workflow permissions.
 
@@ -148,7 +132,7 @@ To change schedules, edit the `cron` expressions in the workflow files.
 
 ## Best Practices
 
-1. **Review automated PRs promptly** - Don't let dependency updates pile up
+1. **Look at failed update runs** - A failure means the new gems broke the build
 2. **Test locally when uncertain** - Clone the branch and test before merging
 3. **Monitor workflow runs** - Check Actions tab weekly for failures
 4. **Keep workflows updated** - Update action versions when GitHub suggests
